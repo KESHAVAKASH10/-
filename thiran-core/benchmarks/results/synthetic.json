@@ -1,0 +1,41 @@
+{
+  "device": {
+    "cpu": "AMD Ryzen 3 7320U with Radeon Graphics         ",
+    "architecture": "x64"
+  },
+  "versions": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "tsx": "4.23.16",
+    "@types/node": "24.10.1",
+    "playwright": "1.66.1"
+  },
+  "definitions": {
+    "jitter": "RMS successive normalized wrist-x differences during first 30 static frames per sequence",
+    "samplingHz": 15,
+    "frameNoise": "sin(frame*2.4)*0.001 added to wrist x",
+    "expectedValidCycles": 10,
+    "countingError": "accepted cycles minus annotated valid cycles",
+    "limitations": "Synthetic only. Heuristics are provisional, not validated accuracy."
+  },
+  "dataset": "30 synthetic smooth cycles: 10 valid, 10 occluded, 10 gap",
+  "frames": 4500,
+  "baselineAccepted": 30,
+  "fusionAccepted": 10,
+  "falseAccepts": 0,
+  "falseRejects": 0,
+  "abstainedFrames": 200,
+  "recoveryFailures": 0,
+  "rawJitter": 0.0013319059134469149,
+  "filteredJitter": 0.00024710071590791584,
+  "elapsedMs": 888.7354000000003,
+  "node": "v24.19.0",
+  "platform": "win32",
+  "unmeasured": [
+    "MediaPipe latency",
+    "real video accuracy",
+    "capture FPS",
+    "image-quality measurement"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "fixture": "Labeled generated 2D joint trajectories; not real athlete accuracy validation",
+  "results": [
+    {
+      "kind": "squat",
+      "scenario": "valid",
+      "valid": 1,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "Visible evidence meets the current observation gates."
+    },
+    {
+      "kind": "squat",
+      "scenario": "invalid",
+      "valid": 0,
+      "invalid": 1,
+      "unknown": 0,
+      "feedback": "The observed knee bend / hip depth did not reach the selected squat rule."
+    },
+    {
+      "kind": "pushup",
+      "scenario": "valid",
+      "valid": 1,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "Visible evidence meets the current observation gates."
+    },
+    {
+      "kind": "pushup",
+      "scenario": "invalid",
+      "valid": 0,
+      "invalid": 1,
+      "unknown": 0,
+      "feedback": "The observed shoulder–hip–ankle line left the push-up alignment rule."
+    },
+    {
+      "kind": "pullup",
+      "scenario": "valid",
+      "valid": 1,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "Visible evidence meets the current observation gates."
+    },
+    {
+      "kind": "pullup",
+      "scenario": "invalid",
+      "valid": 0,
+      "invalid": 1,
+      "unknown": 0,
+      "feedback": "The visible face reference did not pass the marked bar line. This is not certified chin clearance."
+    },
+    {
+      "kind": "verticaljump",
+      "scenario": "valid",
+      "valid": 1,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "Visible evidence meets the current observation gates."
+    },
+    {
+      "kind": "verticaljump",
+      "scenario": "invalid",
+      "valid": 0,
+      "invalid": 1,
+      "unknown": 0,
+      "feedback": "Both feet were not observed lifting above the floor reference together."
+    },
+    {
+      "kind": "running",
+      "scenario": "valid",
+      "valid": 3,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "One projected alternating step was observed."
+    },
+    {
+      "kind": "running",
+      "scenario": "invalid",
+      "valid": 0,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "No complete alternating step was observed. This is not enough evidence to label a bad running rep."
+    },
+    {
+      "kind": "squat",
+      "scenario": "missing",
+      "valid": 0,
+      "invalid": 0,
+      "unknown": 0,
+      "feedback": "Visible evidence meets the current observation gates."
+    },
+    {
+      "kind": "squat",
+      "scenario": "gap",
+      "valid": 0,
+      "invalid": 0,
+      "unknown": 1,
+      "feedback": "Observation was interrupted; return to the starting position."
+    }
+  ],
+  "errors": []
+}

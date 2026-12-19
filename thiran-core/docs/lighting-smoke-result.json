@@ -1,0 +1,67 @@
+{
+  "executionPath": "worker",
+  "rows": [
+    {
+      "factor": 1,
+      "plan": {
+        "status": "good",
+        "gamma": 1,
+        "gain": 1,
+        "mean": 176.84140329835083,
+        "p10": 134,
+        "p90": 216,
+        "darkFraction": 0.0035217391304347826,
+        "clippedFraction": 0.055445277361319344,
+        "noiseIndicator": 1.4803565022297502,
+        "reasonCodes": []
+      },
+      "rawLandmarks": 33,
+      "enhancedLandmarks": 33,
+      "candidates": 1
+    },
+    {
+      "factor": 0.45,
+      "plan": {
+        "status": "enhance",
+        "gamma": 0.65,
+        "gain": 1.05,
+        "mean": 79.58656821589206,
+        "p10": 61,
+        "p90": 97,
+        "darkFraction": 0.010280359820089955,
+        "clippedFraction": 0,
+        "noiseIndicator": 0.7752603271938764,
+        "reasonCodes": [
+          "LOW_LIGHT_ENHANCEMENT_APPLIED"
+        ]
+      },
+      "rawLandmarks": 33,
+      "enhancedLandmarks": 33,
+      "candidates": 1
+    },
+    {
+      "factor": 0.04,
+      "plan": {
+        "status": "insufficient",
+        "gamma": 1,
+        "gain": 1,
+        "mean": 7.241592203898051,
+        "p10": 5,
+        "p90": 9,
+        "darkFraction": 1,
+        "clippedFraction": 0,
+        "noiseIndicator": 0.28240661501084785,
+        "reasonCodes": [
+          "LOW_LIGHT"
+        ]
+      },
+      "rawLandmarks": 33,
+      "enhancedLandmarks": 33,
+      "candidates": 1
+    }
+  ],
+  "limitations": [
+    "Artificial dimming of one static image, not low-light camera validation",
+    "No guaranteed detection improvement or recovered detail"
+  ]
+}

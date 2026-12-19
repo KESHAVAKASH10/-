@@ -1,0 +1,7 @@
+# Lighting and candidate extraction
+
+Both actual MediaPipe paths request up to four poses and expose every returned candidate with image and model-relative world landmarks. Candidate ordering is not identity; the caller must maintain an explicit selection/lock and abstain when that selection cannot be established. Four-pose inference is a maximum detector setting, not proof that every person in a crowd was detected.
+
+getLightingPlan(original ImageData) reports luminance mean,10th/90th percentile,dark/clipped fractions and local neighbor-difference indicator. The latter is affected by texture and edges and is not a calibrated sensor-noise estimate. Provisional gates reject mean<18, >85% very dark pixels, or low-mean flat images. Moderate low light with available detail may use a bounded gamma LUT (gamma>=.6,gain<=1.1). applyLighting(context,plan) changes the inference image only; quality/evidence must use the original capture. No generative enhancement or reconstruction is performed.
+
+Measured Edge worker smoke on one artificially dimmed official static image: original and45%-brightness both returned33 landmarks before/after enhancement. At4% brightness the model still returned33 landmarks, but the lighting plan correctly reported insufficient/LOW_LIGHT. This demonstrates why model visibility must not override the capture gate. No improvement in accuracy or low-light camera compatibility is established. See lighting-smoke-result.json. Thresholds require actual camera/reference validation.

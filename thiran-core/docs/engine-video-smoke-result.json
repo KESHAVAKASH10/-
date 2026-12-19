@@ -1,0 +1,21 @@
+{
+  "fixture": "Actual MonoFusion.loadVideo with MediaPipe; generated static-image recording validates wiring/decoding only, not exercise accuracy",
+  "timestamps": [
+    0,
+    59,
+    193,
+    296,
+    352,
+    427,
+    496,
+    663,
+    728,
+    1265
+  ],
+  "maxLandmarks": 33,
+  "processingFps": 3.813720920378133,
+  "sourceSamplingFps": 7.1146245059288535,
+  "model": "pose_landmarker_lite/1",
+  "executionPath": "worker",
+  "videoReleased": true
+}

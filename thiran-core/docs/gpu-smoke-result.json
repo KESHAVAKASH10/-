@@ -1,0 +1,76 @@
+{
+  "conditions": {
+    "fixture": "Single static image repeated10frames each; not movement accuracy",
+    "width": 1000,
+    "height": 667,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "rows": [
+    {
+      "delegate": "CPU",
+      "executionPath": "worker",
+      "elapsedMs": 2481.5,
+      "latenciesMs": [
+        851.3000000000466,
+        193.69999999995343,
+        164.90000000002328,
+        177.30000000004657,
+        142.59999999997672,
+        188.5,
+        207.90000000002328,
+        170.59999999997672,
+        217,
+        167.69999999995343
+      ],
+      "landmarkCounts": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "processingFps": 4.029820672980052,
+      "warmProcessingFps": 5.520794994479362
+    },
+    {
+      "delegate": "GPU",
+      "executionPath": "worker",
+      "elapsedMs": 11152.400000000023,
+      "latenciesMs": [
+        10356.099999999977,
+        96.69999999995343,
+        85.70000000006985,
+        101.69999999995343,
+        103.90000000002328,
+        109.40000000002328,
+        88,
+        68.79999999993015,
+        77.40000000002328,
+        64.70000000006985
+      ],
+      "landmarkCounts": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "processingFps": 0.8966679817797047,
+      "warmProcessingFps": 11.302273012683
+    }
+  ],
+  "limitations": [
+    "Headless graphics backend may be software emulated",
+    "Short test does not establish sustained live capture or minimum15FPS capability"
+  ]
+}

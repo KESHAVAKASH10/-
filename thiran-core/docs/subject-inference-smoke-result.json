@@ -1,0 +1,10 @@
+{
+  "fixture": "Actual model inference on one then two copies of the official static test photo; not live identity or crossing validation",
+  "initialCandidates": 1,
+  "laterCandidates": 2,
+  "status": "locked",
+  "sameTrack": true,
+  "initialHipX": 0.24563495814800262,
+  "selectedHipX": 0.24623750150203705,
+  "executionPath": "worker"
+}
