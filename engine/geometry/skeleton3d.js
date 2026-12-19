@@ -104,3 +104,14 @@ export function updateSkeleton3DRig(rig, landmarks, statusOrAnalysis = 'neutral'
     line.visible = true;
   });
 }
+
+/**
+ * Convenience helper: updates the 3D rig directly from a Member 2 frame object.
+ * @param {object} rig - Output from createSkeleton3DRig()
+ * @param {{ frame_id: number, timestamp_ms: number, exercise: string, landmarks: Array }} frame
+ * @param {'valid'|'rejected'|'uncertain'|'neutral'|object} statusOrAnalysis
+ */
+export function updateSkeleton3DFromFrame(rig, frame, statusOrAnalysis = 'neutral') {
+  if (!frame || !Array.isArray(frame.landmarks)) return;
+  updateSkeleton3DRig(rig, frame.landmarks, statusOrAnalysis);
+}

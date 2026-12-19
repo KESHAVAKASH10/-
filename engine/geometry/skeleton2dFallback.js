@@ -38,6 +38,35 @@ export function getRepStatusFromAnalysis(repOrForm) {
 }
 
 /**
+ * Sorts and validates Member 2's per-frame landmark array:
+ * [{ frame_id, timestamp_ms, exercise, landmarks: [{ x, y, z, visibility }] }]
+ */
+export function normalizeFrameSequence(frames) {
+  if (!Array.isArray(frames)) return [];
+  return frames
+    .filter((f) => f && Array.isArray(f.landmarks) && f.landmarks.length > 0)
+    .slice()
+    .sort((a, b) => (a.timestamp_ms ?? 0) - (b.timestamp_ms ?? 0));
+}
+
+/**
+ * Returns the closest frame at or before the given playback time in milliseconds.
+ * Works cleanly with skipped frame_ids (e.g., 0, 2, 4, 6...).
+ */
+export function getFrameAtTime(frames, timeMs = 0) {
+  if (!Array.isArray(frames) || frames.length === 0) return null;
+  let chosen = frames[0];
+  for (let i = 1; i < frames.length; i++) {
+    if ((frames[i].timestamp_ms ?? 0) <= timeMs) {
+      chosen = frames[i];
+    } else {
+      break;
+    }
+  }
+  return chosen;
+}
+
+/**
  * Draws a privacy-first skeleton only (no camera video) onto a 2D canvas.
  * @param {CanvasRenderingContext2D} ctx
  * @param {Array<{x:number, y:number, z:number, visibility?:number}>} landmarks - 33 MediaPipe landmarks
@@ -84,4 +113,12 @@ export function drawSkeleton2D(ctx, landmarks, width, height, status = 'neutral'
     ctx.lineWidth = 2;
     ctx.stroke();
   }
+}
+
+/**
+ * Convenience helper: draws a single Member 2 frame object directly onto a 2D canvas.
+ */
+export function drawFrame2D(ctx, frame, width, height, status = 'neutral') {
+  if (!frame || !Array.isArray(frame.landmarks)) return;
+  drawSkeleton2D(ctx, frame.landmarks, width, height, status);
 }
