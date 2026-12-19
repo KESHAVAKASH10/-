@@ -24,3 +24,9 @@ export * from './core/protocols';
 export * from './exercises';
 export {SubjectTracker} from './subject-tracking';
 export * from './lighting';
+export * from './learning';
+export * from './exploration';
+export * from './experience';
+
+export * from './collaboration';
+export {mountCollaboration} from './collaboration/ui';

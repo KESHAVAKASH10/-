@@ -73,6 +73,16 @@ Use `setExerciseReference('barLine'|'floorLine', normalizedY)` after observing t
 
 ## Verify
 
+Seven review/organization engines are separately available under `src/collaboration/` and in **Review & connections**. See [file names, APIs and host integration requirements](docs/collaboration.md). Guest drafts, reports and timeline run locally; real coach/guardian/organization workflows require an authenticated trusted provider. Current full suite: 239 tests / 34 files, production build passes.
+
+Before committing, see the [latest pre-commit review](docs/precommit-review.md): 229 tests, production build, dependency audits and browser regressions pass after startup, custom-rule persistence, retention and media-lifecycle fixes. Real annotated exercise accuracy remains external validation.
+
+Body-angle measurements and optional phase-specific angle constraints are available in the observer: [angle parameters and integration](docs/body-angles.md). Existing knee/elbow/alignment rules remain active. The UI exposes 12 bilateral projected angles and lets selected extra ranges affect rep acceptance, with missing-angle abstention and named feedback.
+
+Latest [verification audit](docs/verification-audit.md): 203 deterministic tests pass, 15 actual-model negative-input cases pass, and browser upload/live-stream/storage checks pass. Real exercise accuracy remains unmeasured without annotated recordings. The audit records a corrected push-up smoothing undercount and exact capability boundaries.
+
+The integrated sports workspace adds discovery, private learning records, a movement explorer, timeline, space planning, virtual targets, local video library and optional English/Tamil guidance. Start with the [workspace guide and integration contracts](docs/academy.md). Each engine group is separately importable; no registration is required.
+
 ```powershell
 npm test
 npm run build

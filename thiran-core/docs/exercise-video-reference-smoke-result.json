@@ -1,10 +1,10 @@
 {
   "fixture": "Actual video/model; automatic advancement and explicit user pause/reference/resume only, no jump accuracy claim",
   "forcedReferencePause": false,
-  "frames": 13,
+  "frames": 24,
   "heldOnManualPause": true,
   "valid": 0,
   "invalid": 0,
   "completed": true,
-  "sourceSamplingFps": 7.326007326007326
+  "sourceSamplingFps": 11.699164345403899
 }

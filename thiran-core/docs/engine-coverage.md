@@ -2,6 +2,8 @@
 
 This is implementation coverage, not a claim of independently calibrated sports accuracy.
 
+All engines and integrations follow the [shared assessment policy](assessment-policy.md): joint angles are supporting parameters. Matching angles alone cannot establish repetitions, learning or athletic performance; exercise sequence, reliable timing, visibility and subject continuity remain required.
+
 | Engine | Concrete implementation | Verification |
 | --- | --- | --- |
 | MonoFusion | Browser source orchestration, single in-flight frame, frozen exposure shared by pose/quality, metadata validation, source-specific timing, events, disposal | Integrated tests; actual loadVideo model smoke |

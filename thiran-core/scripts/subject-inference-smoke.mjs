@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import {writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
 try{
- const page=await browser.newPage();await page.goto('http://127.0.0.1:5176/smoke.html');
+ const page=await browser.newPage();await page.goto(process.env.THIRAN_URL||'http://127.0.0.1:5180/smoke.html');
  const result=await page.evaluate(async()=>{
   const {ResilientPoseProvider}=await import('/src/workers/index.ts');const {SubjectTracker}=await import('/src/subject-tracking/index.ts');
   const image=new Image();image.src='/models/pose-test.jpg';await image.decode();

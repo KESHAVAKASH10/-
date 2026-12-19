@@ -29,7 +29,7 @@
   "recoveryFailures": 0,
   "rawJitter": 0.0013319059134469149,
   "filteredJitter": 0.00024710071590791584,
-  "elapsedMs": 888.7354000000003,
+  "elapsedMs": 642.5733,
   "node": "v24.19.0",
   "platform": "win32",
   "unmeasured": [

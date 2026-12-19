@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';
+import {writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});
+try{
+ const page=await browser.newPage();await page.goto(process.env.THIRAN_URL||'http://127.0.0.1:5180/');
+ const rows=await page.evaluate(async()=>{
+  const {MonoFusion}=await import('/src/core/index.ts');const {exerciseProtocol}=await import('/src/core/protocols.ts');const image=new Image();image.src='/models/pose-test.jpg';await image.decode();const rows=[];
+  for(const kind of ['squat','pushup','pullup','verticaljump','running'])for(const condition of ['static-person','severe-darkness','no-person']){
+   const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;document.body.append(canvas);const ctx=canvas.getContext('2d');let serial=0;
+   const draw=()=>{if(condition==='no-person'){ctx.fillStyle='#eee';ctx.fillRect(0,0,canvas.width,canvas.height);}else{ctx.drawImage(image,0,0);if(condition==='severe-darkness'){ctx.fillStyle='rgba(0,0,0,.96)';ctx.fillRect(0,0,canvas.width,canvas.height);}}ctx.fillStyle=serial++%2?'#888':'#777';ctx.fillRect(0,0,8,8);};draw();const stream=canvas.captureStream(20);const interval=setInterval(draw,50);Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async()=>stream});
+   const video=document.createElement('video');video.muted=true;document.body.append(video);const engine=new MonoFusion(video,exerciseProtocol(kind),{exercise:kind});engine.setViewpointConfirmed(true);const timestamps=new Set();const reasons=new Set();let maxLandmarks=0,observedDarkGate=false;
+   engine.addEventListener('update',e=>{const s=e.detail;if(s.pose){timestamps.add(s.pose.timestampMs);maxLandmarks=Math.max(maxLandmarks,s.pose.landmarks.length);}for(const reason of s.reasons)reasons.add(reason);if(s.reasons.includes('LOW_LIGHT')&&!s.quality?.ready)observedDarkGate=true;});
+   try{await engine.startCamera();const deadline=performance.now()+8000;while(timestamps.size<4&&performance.now()<deadline)await new Promise(r=>setTimeout(r,100));const state=engine.getStatus();engine.stop();rows.push({kind,condition,frames:timestamps.size,maxLandmarks,valid:state.completed,invalid:state.exercise.invalidCount,observedDarkGate,reasons:[...reasons],tracksEnded:stream.getTracks().every(t=>t.readyState==='ended')});}finally{engine.dispose();clearInterval(interval);stream.getTracks().forEach(t=>t.stop());canvas.remove();video.remove();}
+  }return rows;
+ });
+ for(const row of rows){console.log(row);assert.ok(row.frames>=2,`${row.kind}/${row.condition}: no processed frames`);assert.equal(row.valid,0);assert.equal(row.invalid,0);assert.equal(row.tracksEnded,true);if(row.condition==='static-person')assert.equal(row.maxLandmarks,33);if(row.condition==='severe-darkness')assert.equal(row.observedDarkGate,true);if(row.condition==='no-person')assert.equal(row.maxLandmarks,0);}
+ await writeFile('docs/real-input-audit.md',`# Actual model negative-input audit\n\n${new Date().toISOString()}\n\nActual MediaPipe inference through simulated camera streams, using a permitted local static photo, its darkened version and a blank scene. No physical camera, real exercise action, or accuracy percentage is established. Expected: zero valid/invalid reps; darkness must block readiness; blank scenes must have no landmarks; tracks must end on stop.\n\n| Exercise | Input | Frames | Max landmarks | Valid | Invalid | Dark gate | Tracks released |\n|---|---|---:|---:|---:|---:|---|---|\n${rows.map(r=>`| ${r.kind} | ${r.condition} | ${r.frames} | ${r.maxLandmarks} | ${r.valid} | ${r.invalid} | ${r.observedDarkGate} | ${r.tracksEnded} |`).join('\n')}\n`);
+ console.log('PASS: 15 actual-model negative-input cases. Not real exercise accuracy validation.');
+}finally{await browser.close();}

@@ -87,7 +87,7 @@
       "valid": 0,
       "invalid": 0,
       "unknown": 0,
-      "feedback": "Visible evidence meets the current observation gates."
+      "feedback": "No complete movement was established in this session. Missing or incomplete evidence is not an invalid rep."
     },
     {
       "kind": "squat",
