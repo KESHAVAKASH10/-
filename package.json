@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@xstate/react": "^6.1.0",
+    "xstate": "^5.33.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
