@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
-import { buildAthleteCardData } from './athleteCardData.js';
-
+import { buildAthleteCardData, getStatBarColor } from './athleteCardData.js';
+const DEFAULT_AVATAR_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <rect width="128" height="128" fill="#1e293b"/>
+    <circle cx="64" cy="48" r="24" fill="#cbd5e1"/>
+    <path d="M22 114c4-24 22-36 42-36s38 12 42 36" fill="#cbd5e1"/>
+  </svg>
+`)}`;
 const SHIELD_CLIP =
   'polygon(50% 0%, 88% 6%, 100% 10%, 100% 82%, 85% 91%, 50% 100%, 15% 91%, 0% 82%, 0% 10%, 12% 6%)';
 
@@ -144,14 +150,13 @@ export default function AthleteCard3D({
             >
               {avatarUrl ? (
                 <img
-                  src={avatarUrl}
-                  alt={card.athleteName}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              ) : (
-                <span style={{ fontSize: '48px', fontWeight: 900, opacity: 0.55 }}>
-                  {card.athleteName.charAt(0)}
-                </span>
+                src={avatarUrl || DEFAULT_AVATAR_SVG}
+                alt={card.athleteName}
+                onError={(e) => {
+                  e.currentTarget.src = DEFAULT_AVATAR_SVG;
+                }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
               )}
             </div>
           </div>
@@ -257,10 +262,54 @@ export default function AthleteCard3D({
               alt="Scan Athlete Profile QR"
               style={{ width: '150px', height: '150px', display: 'block' }}
             />
-          </div>
           <div style={{ fontSize: '12px', fontWeight: 700, opacity: 0.85 }}>
             Scan QR to view full 3D posture report
           </div>
+
+          {/* Score-colored progress bars */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%', textAlign: 'left' }}>
+            {[
+              { label: 'Efficiency (EFF)', value: card.stats.EFF },
+              { label: 'Form Quality (FRM)', value: card.stats.FRM },
+              { label: 'Stability (STB)', value: card.stats.STB },
+              { label: 'Endurance (END)', value: card.stats.END },
+            ].map((stat) => (
+              <div key={stat.label} style={{ width: '100%' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    marginBottom: '3px',
+                  }}
+                >
+                  <span>{stat.label}</span>
+                  <span>{stat.value}</span>
+                </div>
+                <div
+                  style={{
+                    width: '100%',
+                    height: '7px',
+                    borderRadius: '999px',
+                    background: 'rgba(15, 23, 42, 0.16)',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${Math.max(0, Math.min(100, stat.value))}%`,
+                      height: '100%',
+                      borderRadius: '999px',
+                      backgroundColor: getStatBarColor(stat.value),
+                      transition: 'width 0.4s ease, background-color 0.3s ease',
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
           <a
             href={card.whatsappUrl}
             target="_blank"

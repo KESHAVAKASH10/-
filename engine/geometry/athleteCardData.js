@@ -104,3 +104,9 @@ export function buildAthleteCardData({
     qrImageUrl,
   };
 }
+export function getStatBarColor(score) {
+  if (score >= 85) return '#22c55e'; // Green
+  if (score >= 60) return '#eab308'; // Yellow
+  if (score >= 40) return '#f97316'; // Orange
+  return '#ef4444';                  // Red
+}
