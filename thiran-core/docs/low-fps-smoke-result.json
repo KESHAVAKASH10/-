@@ -1,0 +1,15 @@
+{
+  "fixture": "Synthetic changing-color canvas recorded at nominal5FPS then sampled at15Hz",
+  "timestamps": [
+    0,
+    205,
+    407,
+    610,
+    813
+  ],
+  "timingVerified": true,
+  "skippedFrames": 11,
+  "decodedSamplingFps": 4.926108374384237,
+  "recordedBytes": 1463,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

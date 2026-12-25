@@ -1,0 +1,15 @@
+{
+  "fixture": "Synthetic variable-duration color frames recorded with100/300/150/350/200/250ms intervals; requested15Hz seeking",
+  "timestamps": [
+    0,
+    101,
+    409,
+    564,
+    923
+  ],
+  "timingVerified": true,
+  "skippedFrames": 12,
+  "decodedSamplingFps": 2.785515320334262,
+  "recordedBytes": 1463,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

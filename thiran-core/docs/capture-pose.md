@@ -1,0 +1,32 @@
+# Capture and pose
+
+`CameraFrameSource` processes one frame at a time, never accumulating inference promises. Camera sampling uses media-time change detection and monotonic performance timestamps. `VideoFileFrameSource` seeks sequentially at the requested sample FPS: inference latency changes wall-clock processing duration, not source timestamps. This is selected-frame sampling, not extraction of every encoded frame. The default 15 FPS must satisfy the selected protocol. Uploaded video orientation follows browser decoding. Preview mirroring must be applied only in rendering.
+
+MediaPipe runs locally with the pinned lite float16 v1 model. Run `node scripts/setup-models.mjs` after `npm install`. CPU delegate is selected. `ResilientPoseProvider` attempts a worker and reports its execution path; main-thread fallback runs synchronous inference inside an async API. The earlier module-worker failure was fixed with a local classic worker and the pinned CJS SDK bundle. Actual Edge 159 lite image/video and full image inference now succeed in the worker. Physical camera and other devices remain untested. See `browser-smoke-result.json` for actual image and recorded static-video results.
+
+Official API reference: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?tab=Web . SDK source: https://github.com/google-ai-edge/mediapipe (Apache-2.0). Model card: https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf . Model URL is version-pinned and its downloaded SHA256 is written into public/models/manifest.json. Presence and visibility remain separate; missing presence uses visibility as a documented proxy rather than independent evidence; both missing become zero. World landmarks remain estimated model coordinates. Two poses are requested to expose ambiguous subjects, but failure to detect another person does not prove a single person is present.
+
+
+## Measured browser smoke
+
+Local Edge 159 headless executed real MediaPipe inference against the official test image and a locally generated VP8 WebM. Resilient worker initialization failed with `self.import is not a function`; its observable fallback ran on the main thread successfully. Image inference returned 33 landmarks. Video frame zero returned no pose (the browser emitted an incomplete-framebuffer warning); subsequent sampled frames returned 33 landmarks. This is recorded without substituting predictions. These tests verify SDK loading, media decoding and actual model execution, not accuracy or athletic movement validity. See browser-smoke-result.json for the measured run.
+
+## Worker and selectable model update
+
+The classic local worker loads the unmodified pinned MediaPipe CJS bundle with `importScripts` and an exports object. This permits the upstream WASM loader to use its supported classic-worker `importScripts` path. Worker inference was measured successfully in Edge159: image33 landmarks and every sampled static-video frame33. Unsupported environments still use the observable main-thread fallback. The initial uploaded frame now performs a near-zero seek (1 microsecond) to force decoded texture publication while preserving its source observation timestamp0.
+
+`initialize({modelVariant:'lite'|'full'})` selects the pinned float16 version1 model. Lite remains default. Selection persists across provider resets. Both model downloads have hardcoded SHA256 checks in setup-models.mjs; the optional full model source is https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task . Upstream model license and model card requirements apply equally; no model weights were modified.
+
+AdaptiveInference.getInputSize preserves aspect ratio, never upscales, and returns mode/latency-dependent processing dimensions. Its result must actually be used by the orchestrator to change inference load; resizing does not establish measurement accuracy or compensate for inadequate FPS. Model selection is explicit, not an unverified device-compatibility prediction.
+
+## Runtime lifecycle and endurance audit
+
+Capture timestamps now use decoded media time (`requestVideoFrameCallback` metadata where available, video currentTime fallback), rather than inference completion time. Duplicate media timestamps are skipped, including after explicit resume. Recorded video selects requested media positions sequentially; browser seeking alone does not expose every encoded frame's presentation timestamp. Repeated-looking pictures are not proof of duplicate input or manipulation.
+
+Providers cancel late initialization with generation checks and close late model graphs; bitmap creation cannot send to a disposed worker. Camera permission cancellation stops late-arriving tracks. Video metadata/seek cancellation releases listeners, object URLs and pending waits. Injectable CameraEnvironment enables deterministic permission lifecycle tests without accessing hardware. SessionResources can own optional session-created streams/workers/URLs; it releases all entries even if one cleanup fails. Neither providers nor this utility persist landmarks or video.
+
+Measured endurance smoke: 40 repeated static-image frames in Edge159, worker lite model,1000×667 input, 8 logical CPUs. All40 returned33 landmarks, average128.36ms/frame,7.79fps including cold first inference609.2ms. Pending requests returned to zero each iteration and after disposal. Main-thread heap rose from2.28MB to2.51MB; worker/WASM/GPU allocations are not exposed by this measure, so this does not establish absence of memory leaks. This short smoke does not validate sustained thermal behavior, battery use, sports accuracy or physical-camera compatibility. See endurance-smoke-result.json for exact conditions and measurements.
+
+## Optional GPU delegate
+
+PoseConfig.delegate accepts CPU (default) or GPU in both actual provider paths. Unsupported configurations fail explicitly; an unavailable GPU is not silently described as accelerated CPU execution. Edge159 headless10-frame static-image smoke returned33 landmarks per frame with both delegates. CPU warm9-frame throughput was5.52FPS; GPU warm throughput11.30FPS after a10.36-second first inference. Neither met15FPS in this environment. Cold-inclusive rates are also preserved in gpu-smoke-result.json. Graphics may be software emulated in headless testing. GPU support does not relax protocol sampling requirements or establish physical-device compatibility.

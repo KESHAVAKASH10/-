@@ -1,0 +1,32 @@
+{
+  "fixture": "Official MediaPipe pose.jpg; generated static video tests decoding only, not movement validity",
+  "workerPath": "worker",
+  "image": {
+    "landmarks": 33,
+    "subjects": 1,
+    "firstLandmark": {
+      "x": 0.465429425239563,
+      "y": 0.4214455187320709,
+      "z": -0.144783154129982,
+      "visibility": 0.9999884366989136,
+      "presence": 0.9999884366989136
+    }
+  },
+  "video": {
+    "timestamps": [
+      0,
+      200,
+      400,
+      600,
+      800
+    ],
+    "landmarkCounts": [
+      33,
+      33,
+      33,
+      33,
+      33
+    ]
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

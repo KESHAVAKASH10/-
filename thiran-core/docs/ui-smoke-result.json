@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "scenario": "valid",
+      "count": 1,
+      "status": "Session finished",
+      "reasons": "Evidence gates passed."
+    },
+    {
+      "scenario": "missing",
+      "count": 0,
+      "status": "Session finished",
+      "reasons": "Keep your left shoulder, elbow and wrist visible."
+    },
+    {
+      "scenario": "gap",
+      "count": 0,
+      "status": "Session finished",
+      "reasons": "Processing is too slow for this movement. Try performance mode."
+    }
+  ],
+  "errors": []
+}

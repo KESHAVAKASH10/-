@@ -1,0 +1,85 @@
+{
+  "conditions": {
+    "fixture": "Repeated official static pose image, not sports accuracy dataset",
+    "frames": 40,
+    "model": "lite-float16-v1",
+    "sdk": "0.10.32",
+    "width": 1000,
+    "height": 667,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "hardwareConcurrency": 8
+  },
+  "elapsedMs": 5134.5,
+  "effectiveFps": 7.790437238289999,
+  "latencyMs": {
+    "first": 609.2000000001863,
+    "mean": 128.35500000002793,
+    "min": 92.70000000018626,
+    "max": 609.2000000001863
+  },
+  "landmarkCounts": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+  ],
+  "activeResources": {
+    "executionPath": "worker",
+    "pendingRequests": 0,
+    "inferenceInFlight": false,
+    "retainedObservations": 0,
+    "modelVariant": "lite"
+  },
+  "disposedResources": {
+    "executionPath": "uninitialized",
+    "pendingRequests": 0,
+    "inferenceInFlight": false,
+    "retainedObservations": 0,
+    "modelVariant": "lite"
+  },
+  "mainThreadHeapBytes": {
+    "before": 2280795,
+    "after": 2506474
+  },
+  "limitations": [
+    "40-frame smoke only; not long-duration thermal/battery validation",
+    "performance.memory is browser-specific main-thread heap only; worker WASM/GPU memory is unavailable",
+    "No accuracy, counting, or physical-camera claim"
+  ]
+}

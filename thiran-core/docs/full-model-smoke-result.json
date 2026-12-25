@@ -1,0 +1,9 @@
+{
+  "fixture": "Official static pose image; no accuracy or movement validity claim",
+  "workerPath": "worker",
+  "modelVersion": "tasks-vision@0.10.32/pose-landmarker-full-float16-v1",
+  "landmarks": 33,
+  "subjects": 1,
+  "inferenceLatencyMs": 365.69999999925494,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

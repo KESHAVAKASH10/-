@@ -1,0 +1,13 @@
+import {mkdir,cp,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+await mkdir('public/models',{recursive:true});
+await cp('node_modules/@mediapipe/tasks-vision/wasm','public/wasm',{recursive:true});
+const url='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const response=await fetch(url);if(!response.ok)throw Error(`Model download failed: ${response.status}`);
+const bytes=Buffer.from(await response.arrayBuffer());const sha256=createHash('sha256').update(bytes).digest('hex');if(sha256!=='59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a')throw Error('Pinned model checksum mismatch');await writeFile('public/models/pose_landmarker_lite.task',bytes);
+await writeFile('public/models/manifest.json',JSON.stringify({source:url,version:1,sha256:createHash('sha256').update(bytes).digest('hex'),sdk:'0.10.32',modelCard:'https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf'},null,2));
+await mkdir('public/vendor',{recursive:true});await cp('node_modules/@mediapipe/tasks-vision/vision_bundle.cjs','public/vendor/vision_bundle.cjs');
+const fullUrl='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
+const fullResponse=await fetch(fullUrl);if(!fullResponse.ok)throw Error('Full model download failed');const full=Buffer.from(await fullResponse.arrayBuffer());const fullHash=createHash('sha256').update(full).digest('hex');if(fullHash!=='5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1')throw Error('Full model checksum mismatch');await writeFile('public/models/pose_landmarker_full.task',full);
+await writeFile('public/models/full-manifest.json',JSON.stringify({source:fullUrl,version:1,sha256:fullHash,sdk:'0.10.32',license:'Apache-2.0; see official MediaPipe model card',modelCard:'https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf'},null,2));
+console.log('Local lite/full models, classic worker SDK and WASM assets prepared');

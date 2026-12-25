@@ -1,0 +1,8 @@
+{
+  "fixture": "Synthetic exercise events, real IndexedDB and engine save/dispose/restore queue",
+  "restored": true,
+  "valid": 1,
+  "invalid": 1,
+  "phase": "SEEK_START",
+  "deleted": true
+}

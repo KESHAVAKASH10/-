@@ -1,0 +1,7 @@
+{
+  "fixture": "Simulated live camera using local canvas stream; physical camera not tested",
+  "observed": 6,
+  "maxLandmarks": 33,
+  "tracksEnded": true,
+  "executionPath": "worker"
+}
